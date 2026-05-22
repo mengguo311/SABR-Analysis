@@ -53,11 +53,12 @@ class SabrParams:
     # --- Advanced dynamics parameters ---
     kappa_y2: float = 0.0           # Yield mean reversion speed (default 0.0 for legacy fallback)
     theta_y2: float = 3.5           # Yield mean reversion center (%)
-    shift_b: float = 2.0            # Yield shift displacement (%)
+    shift_b: float = 8.0            # Yield shift displacement (%)
     rho_normal: float = 0.38        # Correlation in normal times
     rho_panic: float = -0.45        # Correlation in panic times
     alpha_threshold: float = 0.20   # Stock vol threshold for switching
     vol_sensitivity: float = 0.0    # Switch sensitivity / slope parameter (default 0.0 for legacy fallback)
+    macro_switch_ratio: float = 0.5 # Time ratio parameter for macro switch
 
 
 def dict_to_params(d: dict) -> SabrParams:
@@ -154,12 +155,11 @@ def simulate_sabr_with_shocks(
         alpha2 = np.exp(log_alpha2)
 
         # A. Dynamic stock-bond correlation coefficient
-        if vol_sensitivity > 0.0:
-            rho_12_t = rho_panic + (rho_normal - rho_panic) / (
-                1.0 + np.exp(vol_sensitivity * (alpha1 - alpha_threshold))
-            )
+        macro_switch_step = int(steps * params.macro_switch_ratio)
+        if t < macro_switch_step:
+            rho_12_t = np.full_like(alpha1, rho_panic)
         else:
-            rho_12_t = np.full_like(alpha1, rho_12)
+            rho_12_t = np.full_like(alpha1, rho_normal)
         rho_12_t = np.clip(rho_12_t, -0.999, 0.999)
 
         # B. Construct correlated shocks for this step
@@ -180,7 +180,10 @@ def simulate_sabr_with_shocks(
 
         # D. Simulate Asset 2 (Bond Yield)
         y2_val = Y2[:, t]
-        vol_scale = np.power(np.maximum(y2_val + shift_b, EPS), beta2)
+        if beta2 < EPS:
+            vol_scale = np.ones_like(y2_val)
+        else:
+            vol_scale = np.power(np.maximum(y2_val + shift_b, EPS), beta2)
         if kappa_y2 > 0.0:
             dY2 = kappa_y2 * (theta_y2 - y2_val) * dt + alpha2 * vol_scale * sqrt_dt * dws2
         else:
