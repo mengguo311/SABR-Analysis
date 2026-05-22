@@ -1,0 +1,116 @@
+{
+  "parameter_group": "short_term (alpha1_0, alpha2_0)",
+  "method": "ACF Decay + AR(1) Half-Life + AIC/BIC Window Optimization",
+  "sp500_acf_critical_lag_days": 221,
+  "sp500_acf_critical_lag_years": 0.88,
+  "dgs10_acf_critical_lag_days": 487,
+  "dgs10_acf_critical_lag_years": 1.93,
+  "sp500_ar1_phi": 0.991,
+  "sp500_ar1_half_life_days": 76.3,
+  "dgs10_ar1_phi": 0.9913,
+  "dgs10_ar1_half_life_days": 79.6,
+  "sp500_best_window_years": 10.0,
+  "dgs10_best_window_years": 0.5,
+  "aic_details_sp500": [
+    {
+      "window_years": 0.5,
+      "window_days": 126,
+      "mse": 2.8520700474204578e-05,
+      "aic": -364.2708140669612,
+      "bic": -362.71546600547174,
+      "n_forecasts": 35
+    },
+    {
+      "window_years": 1.0,
+      "window_days": 252,
+      "mse": 2.9840929471819656e-05,
+      "aic": -362.6870372108038,
+      "bic": -361.13168914931435,
+      "n_forecasts": 35
+    },
+    {
+      "window_years": 2.0,
+      "window_days": 504,
+      "mse": 3.183127450450531e-05,
+      "aic": -360.42714467709317,
+      "bic": -358.8717966156037,
+      "n_forecasts": 35
+    },
+    {
+      "window_years": 3.0,
+      "window_days": 756,
+      "mse": 2.91038357458635e-05,
+      "aic": -363.5624202965249,
+      "bic": -362.0070722350355,
+      "n_forecasts": 35
+    },
+    {
+      "window_years": 5.0,
+      "window_days": 1260,
+      "mse": 3.749162821630553e-05,
+      "aic": -354.6987514116789,
+      "bic": -353.1434033501895,
+      "n_forecasts": 35
+    },
+    {
+      "window_years": 10.0,
+      "window_days": 2520,
+      "mse": 2.6624017626114914e-05,
+      "aic": -366.6793890950493,
+      "bic": -365.1240410335599,
+      "n_forecasts": 35
+    }
+  ],
+  "aic_details_dgs10": [
+    {
+      "window_years": 0.5,
+      "window_days": 126,
+      "mse": 0.0002174268101160162,
+      "aic": -293.1776894247943,
+      "bic": -291.6223413633049,
+      "n_forecasts": 35
+    },
+    {
+      "window_years": 1.0,
+      "window_days": 252,
+      "mse": 0.00025423947120867783,
+      "aic": -287.70318772739324,
+      "bic": -286.1478396659038,
+      "n_forecasts": 35
+    },
+    {
+      "window_years": 2.0,
+      "window_days": 504,
+      "mse": 0.0003898833339663473,
+      "aic": -272.73820525441533,
+      "bic": -271.1828571929259,
+      "n_forecasts": 35
+    },
+    {
+      "window_years": 3.0,
+      "window_days": 756,
+      "mse": 0.0004031704821655271,
+      "aic": -271.56528684806585,
+      "bic": -270.0099387865764,
+      "n_forecasts": 35
+    },
+    {
+      "window_years": 5.0,
+      "window_days": 1260,
+      "mse": 0.0004225647404653337,
+      "aic": -269.9208761862333,
+      "bic": -268.36552812474383,
+      "n_forecasts": 35
+    },
+    {
+      "window_years": 10.0,
+      "window_days": 2520,
+      "mse": 0.0004942749771651144,
+      "aic": -264.4346496595727,
+      "bic": -262.87930159808326,
+      "n_forecasts": 35
+    }
+  ],
+  "recommended_window_years": 10.0,
+  "conclusion": "SP500 volatility half-life: 76 days (0.3Y). DGS10 volatility half-life: 80 days (0.3Y). ACF becomes insignificant at 221 days (SP500) / 487 days (DGS10). BIC-optimal window: 10.0Y (SP500), 0.5Y (DGS10). Recommend 10.0Y for alpha1_0/alpha2_0 calibration."
+}

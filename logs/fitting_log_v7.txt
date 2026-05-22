@@ -1,0 +1,27 @@
+nohup: ignoring input
+Full-history mu1: 0.00031465 (annualized: +7.93%, 14734 rows)
+Lookback: using last 20.0 years (5040 days)
+Fit simulation length: 2520 days (10.0 years, --fit-years)
+Drift mode: full-history → mu1 = 0.00031465 (annualized: +7.93%)
+Model: mu2 forced to 0.0 (default; use --use-sample-drift-asset2 to override)
+Used 5040 rows from 2005-06-07 to 2025-10-02
+Target mode: direct_full_sample (no 5-year rolling target windows)
+Fit simulation length: 2520 days
+Generated output length: 1260 days
+Best loss: 1.091089
+Fitted parameters:
+  mu1: 0.00031465047
+  mu2: 0
+  alpha1_0: 0.17881207
+  alpha2_0: 0.8765937
+  nu1: 0.95698733
+  nu2: 0.63915321
+  rho1: -0.86153975
+  rho2: -0.99776735
+  rho_12: 0.43831159
+  beta1: 1
+  beta2: 1
+  kappa1: 1.8662552
+  kappa2: 1.5743454
+Wrote generated returns to /home/u00134/src/SABR_fitted_5y_returns.csv
+Wrote diagnostics to /home/u00134/src/SABR_fitted_params_v7.json

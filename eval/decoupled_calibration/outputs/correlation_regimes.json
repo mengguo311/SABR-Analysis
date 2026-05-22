@@ -1,0 +1,17 @@
+{
+  "parameter_group": "cross_asset (rho_12, rho1, kappa1/2, nu1/2)",
+  "method": "DCC-GARCH + 2-State Markov Regime Switching",
+  "n_regimes": 2,
+  "regime_means": [
+    -0.2985,
+    0.332
+  ],
+  "current_regime_index": 1,
+  "current_regime_correlation_mean": 0.332,
+  "current_regime_continuous_start": "2025-03-25",
+  "current_regime_continuous_years": 0.5,
+  "current_regime_total_days_in_history": 5645,
+  "recommended_window_start": "2025-03-25",
+  "recommended_window_years": 0.5,
+  "conclusion": "Current market is in Regime 1 (mean correlation: +0.332). This regime has been continuous since 2025-03-25 (0.5 years). Recommend using data from 2025-03-25 onward for cross-asset parameters."
+}

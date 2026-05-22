@@ -1,0 +1,22 @@
+nohup: ignoring input
+Used 2520 rows from 2015-08-05 to 2025-10-02
+Target mode: direct_full_sample (no 5-year rolling target windows)
+Fit simulation length: 2520 days
+Generated output length: 1260 days
+Best loss: 0.097198
+Fitted parameters:
+  mu1: 0.00050807359
+  mu2: 0.00078174603
+  alpha1_0: 0.16836681
+  alpha2_0: 0.86112764
+  nu1: 1.0029182
+  nu2: 0.52086611
+  rho1: -0.088209918
+  rho2: 0.73833451
+  rho_12: 0.18461688
+  beta1: 0.99899999
+  beta2: 0.99989662
+  kappa1: 1.4962232
+  kappa2: 1.5589904
+Wrote generated returns to /home/u00134/src/SABR_fitted_5y_returns.csv
+Wrote diagnostics to /home/u00134/src/SABR_fitted_params.json
