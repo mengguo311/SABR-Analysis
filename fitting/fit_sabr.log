@@ -1,6 +1,4 @@
 nohup: ignoring input
-/home/u00134/src/fitting/fit_sabr_from_train.py:450: RuntimeWarning: overflow encountered in exp
-  1.0 + np.exp(vol_sensitivity * (alpha1 - alpha_threshold))
 Decoupled (Long): using full data (14734 days)
 Decoupled (Medium): using last 15.0 years (3780 days)
 Decoupled (Short): using last 2.0 years (504 days)
@@ -14,27 +12,28 @@ Decoupled Calibration datasets:
   Long (drift/mu): 14734 rows, 1966-01-03 to 2025-10-02
   Medium (cross/skew): 3780 rows, 2010-07-06 to 2025-10-02
   Short (vol level): 504 rows, 2023-09-21 to 2025-10-02
-Best loss: 1.331270
+Best loss: 2.385892
 Fitted parameters:
   mu1: 0.00033570517
   mu2: 0
-  alpha1_0: 0.15691497
-  alpha2_0: 0.18510115
-  nu1: 1.1590144
-  nu2: 0.82406018
-  rho1: -0.9
-  rho2: -0.99848573
-  rho_12: 0.82860208
+  alpha1_0: 0.15339737
+  alpha2_0: 0.27788675
+  nu1: 1.0795441
+  nu2: 0.43441368
+  rho1: -0.1
+  rho2: -0.84258374
+  rho_12: 0.69540475
   beta1: 1
   beta2: 1
-  kappa1: 4.3538623
-  kappa2: 1.8916544
+  kappa1: 2.5610734
+  kappa2: 1.3844687
   kappa_y2: 0.076814065
   theta_y2: 5.5506971
   shift_b: 2
-  rho_normal: 0.82860208
-  rho_panic: -0.95
-  alpha_threshold: 0.25012618
-  vol_sensitivity: 15
+  rho_normal: 0.69540475
+  rho_panic: -0.1
+  alpha_threshold: 0
+  vol_sensitivity: 0
+  macro_switch_ratio: 0.5
 Wrote generated returns to /home/u00134/src/SABR_fitted_5y_returns.csv
-Wrote diagnostics to /home/u00134/src/SABR_fitted_params_v8.json
+Wrote diagnostics to /home/u00134/src/SABR_fitted_params.json
