@@ -276,11 +276,11 @@ def objective_from_features(
         "q95_1": 0.8, "q95_2": 0.8,
         "q99_1": 2.0, "q99_2": 1.0,
         
-        # --- Yield level stability ---
-        "y2_mean": 5.0,
+        # --- Yield level stability (high weight to enforce Vasicek mean-reversion) ---
+        "y2_mean": 15.0,
         "y2_std": 4.0,
-        "y2_min": 3.0,
-        "y2_max": 3.0,
+        "y2_min": 15.0,
+        "y2_max": 15.0,
     }
     loss = 0.0
     for key, target_value in target.items():
@@ -314,7 +314,9 @@ def vector_to_params(
     beta1: float,
     beta2: float
 ) -> SabrParams:
-    """Map 11-dim vector to SabrParams. beta1 and beta2 fixed."""
+    """Map 11-dim vector to SabrParams. beta1 and beta2 fixed.
+    alpha_threshold and vol_sensitivity are set to dummy values (0.0)
+    since the macro correlation switch is now time-based, not vol-triggered."""
     return SabrParams(
         mu1=mu1,
         mu2=mu2,
@@ -334,8 +336,8 @@ def vector_to_params(
         shift_b=shift_b,
         rho_normal=float(theta[6]),
         rho_panic=float(theta[7]),
-        alpha_threshold=float(theta[8]),
-        vol_sensitivity=vol_sensitivity,
+        alpha_threshold=0.0,     # dummy: macro switch is time-based
+        vol_sensitivity=0.0,     # dummy: macro switch is time-based
     )
 
 
@@ -369,7 +371,7 @@ def initial_params(
     mu2_override: float | None = None,
     kappa_y2: float = 0.15,
     theta_y2: float = 3.5,
-    shift_b: float = 2.0,
+    shift_b: float = 8.0,
     vol_sensitivity: float = 15.0,
     beta1: float = 1.0,
     beta2: float = 1.0
@@ -443,9 +445,9 @@ def fit_params_scipy(
         (0.02, 2.5),       # nu2
         (-0.90, -0.10),    # rho1
         (-0.999, 0.999),   # rho2
-        (-0.90, 0.90),     # rho_normal
-        (-0.95, 0.10),     # rho_panic
-        (0.10, 0.40),      # alpha_threshold
+        (0.0, 0.85),       # rho_normal (forced positive correlation)
+        (-0.85, -0.10),    # rho_panic  (forced negative correlation)
+        (0.10, 0.40),      # alpha_threshold (dummy, not used in macro switch)
         (0.0, 5.0),        # kappa1
         (0.0, 5.0),        # kappa2
     ]
@@ -613,8 +615,8 @@ def parse_args() -> argparse.Namespace:
     # Advanced Yield Parameters
     model_group.add_argument("--y2-0", type=float, default=4.0,
                              help="Initial yield level for Asset2 in %% (default: 4.0)")
-    model_group.add_argument("--shift-b", type=float, default=2.0,
-                             help="Yield shift displacement in %% (default: 2.0)")
+    model_group.add_argument("--shift-b", type=float, default=8.0,
+                             help="Yield shift displacement in % (default: 8.0)")
     model_group.add_argument("--vol-sensitivity", type=float, default=15.0,
                              help="Correlation switching slope parameter (default: 15.0)")
     model_group.add_argument("--beta1", type=float, default=1.0,
